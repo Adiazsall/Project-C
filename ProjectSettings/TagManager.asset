@@ -42,6 +42,21 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: Fons
+    uniqueID: 1606057739
+    locked: 0
+  - name: Nivell
+    uniqueID: 3434735465
+    locked: 0
+  - name: Objectes
+    uniqueID: 39854807
+    locked: 0
+  - name: Personatges
+    uniqueID: 3066915097
+    locked: 0
+  - name: Enfront
+    uniqueID: 3195576697
+    locked: 0
   m_RenderingLayers:
   - Default
   m_MigratedRenderPipelines: []

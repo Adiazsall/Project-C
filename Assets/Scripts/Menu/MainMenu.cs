@@ -1,0 +1,79 @@
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
+
+// Menú principal. Els botons criden aquests mètodes públics (es connecten a l'On Click() de cada Button).
+// Cada pantalla del menú és un panell (un GameObject); per canviar de pantalla n'activem un i amaguem els altres
+public class MainMenu : MonoBehaviour
+{
+    [Header("Panells")]
+    [SerializeField] private GameObject panellPrincipal;
+    [SerializeField] private GameObject panellNivells;
+    [SerializeField] private GameObject panellConfiguracio;
+
+    [Header("Botó seleccionat en obrir cada panell (per jugar amb teclat)")]
+    [SerializeField] private GameObject primerBotoPrincipal;
+    [SerializeField] private GameObject primerBotoNivells;
+    [SerializeField] private GameObject primerBotoConfiguracio;
+
+    void Start()
+    {
+        MostrarPrincipal();
+    }
+
+    // ---- Botons del panell principal ----
+
+    // Continua pel nivell més alt desbloquejat
+    public void Jugar()
+    {
+        int nivell = Progres.NivellDesbloquejat;
+
+        // Per si s'han tret escenes de la llista i el nivell desat ja no existeix
+        if (nivell >= SceneManager.sceneCountInBuildSettings)
+        {
+            nivell = Progres.PrimerNivell;
+        }
+        SceneManager.LoadScene(nivell);
+    }
+
+    public void ObrirNivells()
+    {
+        Mostrar(panellNivells, primerBotoNivells);
+    }
+
+    public void ObrirConfiguracio()
+    {
+        Mostrar(panellConfiguracio, primerBotoConfiguracio);
+    }
+
+    public void Sortir()
+    {
+#if UNITY_EDITOR
+        // A l'editor Application.Quit no fa res: aturem el Play
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
+        Application.Quit();
+#endif
+    }
+
+    // ---- Botó "Tornar" dels altres panells ----
+
+    public void MostrarPrincipal()
+    {
+        Mostrar(panellPrincipal, primerBotoPrincipal);
+    }
+
+    // Activa un panell, amaga els altres i selecciona el seu primer botó
+    private void Mostrar(GameObject panell, GameObject primerBoto)
+    {
+        if (panellPrincipal != null) panellPrincipal.SetActive(panell == panellPrincipal);
+        if (panellNivells != null) panellNivells.SetActive(panell == panellNivells);
+        if (panellConfiguracio != null) panellConfiguracio.SetActive(panell == panellConfiguracio);
+
+     
+        if (EventSystem.current != null && primerBoto != null)
+        {
+            EventSystem.current.SetSelectedGameObject(primerBoto);
+        }
+    }
+}

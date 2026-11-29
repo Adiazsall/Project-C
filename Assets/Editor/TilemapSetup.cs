@@ -4,8 +4,7 @@ using UnityEditor.Tilemaps;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
-// Script d'editor (carpeta Editor: no entra a la build del joc).
-// Es fa servir un sol cop des del menú Tools > Configurar Tilemap. Després es pot esborrar.
+
 public static class TilemapSetup
 {
     const string CarpetaTiles = "Assets/Tiles";
@@ -36,8 +35,7 @@ public static class TilemapSetup
             AssetDatabase.CreateFolder(CarpetaTiles, "Palettes");
     }
 
-    // Copiem block.png (el mapa antic el continua fent servir) i el configurem com a tile:
-    // PPU = amplada en píxels, així el sprite ocupa exactament 1 unitat = 1 cel·la
+   
     private static Sprite PrepararSprite()
     {
         if (AssetDatabase.LoadAssetAtPath<Texture2D>(SpriteTile) == null)
@@ -49,7 +47,7 @@ public static class TilemapSetup
         importer.textureType = TextureImporterType.Sprite;
         importer.spriteImportMode = SpriteImportMode.Single;
         importer.spritePixelsPerUnit = amplada;
-        importer.filterMode = FilterMode.Point;                 // píxels nítids, sense difuminar
+        importer.filterMode = FilterMode.Point;// píxels nítids, sense difuminar
         importer.textureCompression = TextureImporterCompression.Uncompressed;
         importer.SaveAndReimport();
 
@@ -72,7 +70,7 @@ public static class TilemapSetup
         return tile;
     }
 
-    // Una paleta és un prefab amb un Tilemap a dins: les tiles que hi poses són les que pots triar per pintar
+   
     private static void CrearPaleta(Tile tile)
     {
         string ruta = CarpetaPalettes + "/" + NomPaleta + ".prefab";
@@ -115,12 +113,11 @@ public static class TilemapSetup
         Rigidbody2D rb = terra.AddComponent<Rigidbody2D>();
         rb.bodyType = RigidbodyType2D.Static;
 
-        // Un collider per tile, que el composite fusiona en un sol contorn sense junts
+        
         TilemapCollider2D colTiles = terra.AddComponent<TilemapCollider2D>();
         colTiles.compositeOperation = Collider2D.CompositeOperation.Merge;
 
-        // Polygons (i no Outlines): formes plenes, així les consultes com OverlapBox
-        // detecten el terra encara que la caixa quedi del tot a dins
+        
         CompositeCollider2D composite = terra.AddComponent<CompositeCollider2D>();
         composite.geometryType = CompositeCollider2D.GeometryType.Polygons;
 
