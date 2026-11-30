@@ -183,7 +183,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterMotor
   forcaMoviment: 10
-  alcadaSalt: 7
+  alcadaSalt: 5
   velocitatMaxima: 7
   distanciaTerra: 0.05
   margeAixafament: 0.1
@@ -191,6 +191,7 @@ MonoBehaviour:
   alcadaPas: 0.5
   distanciaPas: 0.05
   velocitatPas: 3
+  avancPas: 0.2
 --- !u!114 &3189315252942834764
 MonoBehaviour:
   m_ObjectHideFlags: 0
