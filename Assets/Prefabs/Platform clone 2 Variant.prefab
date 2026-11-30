@@ -59,7 +59,7 @@ PrefabInstance:
     - target: {fileID: 8846633934491586198, guid: 7e865cb2dba8294409135ce85d21b418, type: 3}
       propertyPath: prefabClon
       value: 
-      objectReference: {fileID: 7918358699664432326, guid: 3ffca7ae9bee87d43aad0da8caf6f0f5, type: 3}
+      objectReference: {fileID: 200838978796916367, guid: d4867f9775c9b8c44b94d8a107b7642b, type: 3}
     - target: {fileID: 8846633934491586198, guid: 7e865cb2dba8294409135ce85d21b418, type: 3}
       propertyPath: spriteSeleccionada
       value: 
