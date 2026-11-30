@@ -169,7 +169,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   m_Size: {x: 0.86, y: 0.86}
-  m_EdgeRadius: 0.06
+  m_EdgeRadius: 0.05
 --- !u!114 &8447956852738386514
 MonoBehaviour:
   m_ObjectHideFlags: 0

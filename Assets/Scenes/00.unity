@@ -2442,10 +2442,10 @@ Camera:
   m_LensShift: {x: 0, y: 0}
   m_NormalizedViewPortRect:
     serializedVersion: 2
-    x: 0
-    y: 0
-    width: 1
-    height: 1
+    x: 0.38958335
+    y: 0.025925925
+    width: 0.33333334
+    height: 0.3333333
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 60
@@ -5766,22 +5766,6 @@ PrefabInstance:
     - target: {fileID: 2433521528808621357, guid: df2949a89bbc9144eb10753d75713c17, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6616861971648013843, guid: df2949a89bbc9144eb10753d75713c17, type: 3}
-      propertyPath: m_Size.x
-      value: 0.96
-      objectReference: {fileID: 0}
-    - target: {fileID: 6616861971648013843, guid: df2949a89bbc9144eb10753d75713c17, type: 3}
-      propertyPath: m_Size.y
-      value: 0.96
-      objectReference: {fileID: 0}
-    - target: {fileID: 6616861971648013843, guid: df2949a89bbc9144eb10753d75713c17, type: 3}
-      propertyPath: m_Offset.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6694881143695472954, guid: df2949a89bbc9144eb10753d75713c17, type: 3}
-      propertyPath: alcadaSalt
-      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 8307185639819809611, guid: df2949a89bbc9144eb10753d75713c17, type: 3}
       propertyPath: m_Name
