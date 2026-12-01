@@ -18,6 +18,7 @@ public class MainMenu : MonoBehaviour
 
     void Start()
     {
+        Configuracio.AplicarTot();
         MostrarPrincipal();
     }
 
