@@ -1,6 +1,8 @@
 using UnityEngine;
 using UnityEngine.Audio;
 
+using UnityEngine.InputSystem;
+
 // Opcions del joc: es desen amb PlayerPrefs (com el Progres) i s'apliquen a tot el joc.
 public static class Configuracio
 {
@@ -45,6 +47,36 @@ public static class Configuracio
     {
         AplicarPantalla();
         AplicarVolums();
+        CarregarControls();
+    }
+
+    // ---- Controls ----
+    // Els canvis de tecla no modifiquen l'asset d'accions: són substitucions que l'Input System aplica a sobre. Es poden convertir en text (JSON) i desar-se com qualsevol altra opció
+
+    const string ClauControls = "Controls";
+
+    public static void DesarControls()
+    {
+        string json = InputSystem.actions.SaveBindingOverridesAsJson();
+        PlayerPrefs.SetString(ClauControls, json);
+        PlayerPrefs.Save();
+    }
+
+    private static void CarregarControls()
+    {
+        string json = PlayerPrefs.GetString(ClauControls, "");
+        if (json != "")
+        {
+            InputSystem.actions.LoadBindingOverridesFromJson(json);
+        }
+    }
+
+    // Restableix els controls a les opcions per defecte
+    public static void RestablirControls()
+    {
+        InputSystem.actions.RemoveAllBindingOverrides();
+        PlayerPrefs.DeleteKey(ClauControls);
+        PlayerPrefs.Save();
     }
 
     private static void AplicarPantalla()

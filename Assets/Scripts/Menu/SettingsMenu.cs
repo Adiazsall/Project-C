@@ -11,16 +11,18 @@ public class SettingsMenu : MonoBehaviour
     {
         // Quan l'usuari canvia un control, es desa el valor nou (i s'aplica a l'instant).
         pantallaCompleta.onValueChanged.AddListener(valor => Configuracio.PantallaCompleta = valor);
-        volumMusica.onValueChanged.AddListener(valor => Configuracio.VolumMusica = valor);
-        volumEfectes.onValueChanged.AddListener(valor => Configuracio.VolumEfectes = valor);
+        
+        volumMusica.onValueChanged.AddListener(valor => Configuracio.VolumMusica = valor / volumMusica.maxValue);
+        volumEfectes.onValueChanged.AddListener(valor => Configuracio.VolumEfectes = valor / volumEfectes.maxValue);
     }
 
     // Cada cop que s'obre el panell, els controls mostren els valors desats.
     void OnEnable()
     {
         pantallaCompleta.SetIsOnWithoutNotify(Configuracio.PantallaCompleta);
-        volumMusica.SetValueWithoutNotify(Configuracio.VolumMusica);
-        volumEfectes.SetValueWithoutNotify(Configuracio.VolumEfectes);
+       
+        volumMusica.SetValueWithoutNotify(Configuracio.VolumMusica * volumMusica.maxValue);
+        volumEfectes.SetValueWithoutNotify(Configuracio.VolumEfectes * volumEfectes.maxValue);
     }
 
     // En sortir del panell, es desa

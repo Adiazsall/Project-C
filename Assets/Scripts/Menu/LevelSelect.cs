@@ -5,7 +5,7 @@ using UnityEngine.SceneManagement;
 
 // Pantalla de selecció de nivell: crea un botó per cada nivell de la llista d'escenes
 // (tots menys el menú) i desactiva els que encara no s'han desbloquejat.
-// Va al panell de nivells. Els botons es creen sols: no cal tornar a tocar res quan afegeixes un nivell
+
 public class LevelSelect : MonoBehaviour
 {
     // Un botó d'exemple (prefab) que es copia per a cada nivell
@@ -67,7 +67,7 @@ public class LevelSelect : MonoBehaviour
         }
     }
 
-    // ---- Per fer proves (clic dret al component, amb el joc en marxa o no) ----
+    // ---- Per fer proves
 
     [ContextMenu("Esborrar progrés")]
     private void EsborrarProgres()

@@ -3,13 +3,13 @@ using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 
 // Menú principal. Els botons criden aquests mètodes públics (es connecten a l'On Click() de cada Button).
-// Cada pantalla del menú és un panell (un GameObject); per canviar de pantalla n'activem un i amaguem els altres
 public class MainMenu : MonoBehaviour
 {
     [Header("Panells")]
     [SerializeField] private GameObject panellPrincipal;
     [SerializeField] private GameObject panellNivells;
     [SerializeField] private GameObject panellConfiguracio;
+    [SerializeField] private GameObject panellControls;
 
     [Header("Botó seleccionat en obrir cada panell (per jugar amb teclat)")]
     [SerializeField] private GameObject primerBotoPrincipal;
@@ -47,11 +47,16 @@ public class MainMenu : MonoBehaviour
         Mostrar(panellConfiguracio, primerBotoConfiguracio);
     }
 
+    // Botó "Controls" del panell de configuració. 
+    public void ObrirControls()
+    {
+        Mostrar(panellControls, null);
+    }
+
     public void Sortir()
     {
 #if UNITY_EDITOR
-        // A l'editor Application.Quit no fa res: aturem el Play
-        UnityEditor.EditorApplication.isPlaying = false;
+                UnityEditor.EditorApplication.isPlaying = false;
 #else
         Application.Quit();
 #endif
@@ -70,6 +75,7 @@ public class MainMenu : MonoBehaviour
         if (panellPrincipal != null) panellPrincipal.SetActive(panell == panellPrincipal);
         if (panellNivells != null) panellNivells.SetActive(panell == panellNivells);
         if (panellConfiguracio != null) panellConfiguracio.SetActive(panell == panellConfiguracio);
+        if (panellControls != null) panellControls.SetActive(panell == panellControls);
 
      
         if (EventSystem.current != null && primerBoto != null)

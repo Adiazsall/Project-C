@@ -21,11 +21,13 @@ public class LevelManager : MonoBehaviour
     private Vector2 posicioInicialJugador;
     private CloneSpawnPlatform[] plataformes;
     private IResettable[] reiniciables;
+    private UnityEngine.InputSystem.InputAction pausa;
 
     void Awake()
     {
         motorJugador = jugador.GetComponent<CharacterMotor>();
         solidesaJugador = jugador.GetComponent<SolidWhenIdle>();
+        pausa = UnityEngine.InputSystem.InputSystem.actions.FindAction("Jugador/Pausa", true);
     }
 
     private void OnEnable()
@@ -60,9 +62,8 @@ public class LevelManager : MonoBehaviour
 
     void Update()
     {
-        // Provisional, fins que hi hagi un menú de pausa: Escape torna al menú principal
-        if (UnityEngine.InputSystem.Keyboard.current != null
-            && UnityEngine.InputSystem.Keyboard.current.escapeKey.wasPressedThisFrame)
+        // Provisional, fins que hi hagi un menú de pausa: l'acció Pausa (Escape o Start) torna al menú
+        if (pausa.WasPressedThisFrame())
         {
             SceneManager.LoadScene(Progres.EscenaMenu);
         }

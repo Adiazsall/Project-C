@@ -5,11 +5,10 @@ public class CloneSpawnPlatform : MonoBehaviour
 {
     public CloneController prefabClon;
 
-    // SerializeField perquè es vegi a l'Inspector mentre jugues (frames gravats, posició inicial...)
     [SerializeField] private Recording gravacio;
     private CloneController clon;
 
-    // Sprite quan el jugador hi és a sobre i gravaria aquí (mateixa mida de llenç que el normal)
+    // Sprite quan el jugador hi és a sobre i gravaria aquí
     public Sprite spriteSeleccionada;
     private SpriteRenderer sprite;
     private Sprite spriteNormal;
@@ -35,8 +34,7 @@ public class CloneSpawnPlatform : MonoBehaviour
         clon.Configurar(gravacio);
     }
 
-    // Mentre es torna a gravar aquí, el clon antic s'amaga. Si la gravació es desa, GuardarGravacio
-    // el reutilitza amb la nova; si es descarta, el reinici (Esperar) el torna a mostrar tal com era
+    // Mentre es torna a gravar aquí, el clon antic s'amaga. Si la gravació es desa, el sobreescriu, si no ho fa el torna a deixar tal com era
     public void AmagarClon()
     {
         if (clon != null)

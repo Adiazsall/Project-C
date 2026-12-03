@@ -4,7 +4,7 @@ using UnityEngine;
 [RequireComponent(typeof(CharacterMotor))]
 public class Recorder : MonoBehaviour
 {
-    public float duradaMaxima = 60f;
+    public float duradaMaxima = 20f;
 
     // La plataforma on es gravaria si ara es prem la tecla. Es tria cada tic a TriarPlataforma
     public CloneSpawnPlatform PlataformaActual { get; private set; }
@@ -30,21 +30,20 @@ public class Recorder : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         col = GetComponent<Collider2D>();
 
-        // Les zones de les plataformes són triggers: aquest cop sí que els volem
+        
         filtrePlataformes = ContactFilter2D.noFilter;
         filtrePlataformes.useTriggers = true;
     }
 
     void FixedUpdate()
     {
-        // Mentre es grava, la plataforma queda fixada a la d'origen (i es veu marcada tota l'estona)
+        // Mentre es grava, la plataforma es veu marcada
         if (Gravant) return;
 
         Seleccionar(TriarPlataforma());
     }
 
-    // De les zones de plataforma que toquem, la que té el centre més a prop del jugador.
-    // Es mira cada tic (com el botó), així no depèn de l'ordre en què s'ha entrat i sortit de cada zona
+    
     private CloneSpawnPlatform TriarPlataforma()
     {
         CloneSpawnPlatform millor = null;
@@ -54,7 +53,7 @@ public class Recorder : MonoBehaviour
         for (int i = 0; i < n; i++)
         {
             Collider2D c = resultats[i];
-            // Només la zona (trigger), no la part sòlida de la plataforma
+           
             if (!c.isTrigger) continue;
 
             CloneSpawnPlatform plataforma = c.GetComponent<CloneSpawnPlatform>();
@@ -70,7 +69,7 @@ public class Recorder : MonoBehaviour
         return millor;
     }
 
-    // Canvia la plataforma seleccionada i n'actualitza l'aspecte (només quan canvia)
+    // Canvia la plataforma seleccionada i n'actualitza l'aspecte
     private void Seleccionar(CloneSpawnPlatform plataforma)
     {
         if (plataforma == PlataformaActual) return;
@@ -80,7 +79,6 @@ public class Recorder : MonoBehaviour
         PlataformaActual = plataforma;
     }
 
-    // Ens subscrivim a l'event del motor: cada cop que aplica un frame, ens el passa
     private void OnEnable()
     {
         motor.FrameAplicat += RegistrarFrame;

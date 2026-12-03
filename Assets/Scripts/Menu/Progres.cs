@@ -1,15 +1,14 @@
 using UnityEngine;
 
 // Recorda fins a quin nivell ha arribat el jugador, entre partides.
-// Fem servir el número d'escena de la llista de Build Profiles: 0 és el menú, 1 el primer nivell, 2 el segon...
-// És una classe static: no va a cap GameObject, s'hi accedeix des de qualsevol lloc amb Progres.Alguna cosa
+
 public static class Progres
 {
     public const int EscenaMenu = 0;
     public const int PrimerNivell = 1;
 
     // PlayerPrefs guarda valors petits (int, float, string) al disc amb un nom com a clau.
-    // Sobreviu quan tanques el joc. A Windows es desa al registre
+    // Es queda desat quan es tanca el joc.
     const string Clau = "NivellDesbloquejat";
 
     // El nivell més alt que es pot jugar. Si no hi ha res desat, el primer
@@ -25,7 +24,7 @@ public static class Progres
         }
     }
 
-    // Per provar: torna a deixar només el primer nivell obert
+    // Nomes testeig: reset progres
     public static void Esborrar()
     {
         PlayerPrefs.DeleteKey(Clau);
