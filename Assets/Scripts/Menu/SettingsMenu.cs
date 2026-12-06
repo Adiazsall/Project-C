@@ -9,20 +9,29 @@ public class SettingsMenu : MonoBehaviour
 
     void Awake()
     {
-        // Quan l'usuari canvia un control, es desa el valor nou (i s'aplica a l'instant).
-        pantallaCompleta.onValueChanged.AddListener(valor => Configuracio.PantallaCompleta = valor);
-        
-        volumMusica.onValueChanged.AddListener(valor => Configuracio.VolumMusica = valor / volumMusica.maxValue);
-        volumEfectes.onValueChanged.AddListener(valor => Configuracio.VolumEfectes = valor / volumEfectes.maxValue);
+        // Quan l'usuari canvia una opcio, es desa el valor nou (i s'aplica a l'instant).
+        if (pantallaCompleta != null)
+            pantallaCompleta.onValueChanged.AddListener(valor => Configuracio.PantallaCompleta = valor);
+
+        if (volumMusica != null)
+            volumMusica.onValueChanged.AddListener(valor => Configuracio.VolumMusica = valor / volumMusica.maxValue);
+
+        if (volumEfectes != null)
+            volumEfectes.onValueChanged.AddListener(valor => Configuracio.VolumEfectes = valor / volumEfectes.maxValue);
     }
 
     // Cada cop que s'obre el panell, els controls mostren els valors desats.
     void OnEnable()
     {
-        pantallaCompleta.SetIsOnWithoutNotify(Configuracio.PantallaCompleta);
-       
-        volumMusica.SetValueWithoutNotify(Configuracio.VolumMusica * volumMusica.maxValue);
-        volumEfectes.SetValueWithoutNotify(Configuracio.VolumEfectes * volumEfectes.maxValue);
+        if (pantallaCompleta != null) pantallaCompleta.SetIsOnWithoutNotify(Configuracio.PantallaCompleta);
+        if (volumMusica != null) volumMusica.SetValueWithoutNotify(Configuracio.VolumMusica * volumMusica.maxValue);
+        if (volumEfectes != null) volumEfectes.SetValueWithoutNotify(Configuracio.VolumEfectes * volumEfectes.maxValue);
+    }
+
+    // Botó d'idioma (On Click). Passa al següent idioma de la llista i torna a començar en arribar al final.
+    public void SeguentIdioma()
+    {
+        Idioma.Seguent();
     }
 
     // En sortir del panell, es desa

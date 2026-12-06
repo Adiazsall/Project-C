@@ -1,0 +1,68 @@
+# Traduccions del joc. Separador: punt i coma (;). Desa SEMPRE en UTF-8 (si no, els accents es trenquen).;;
+"# Primera fila: ""clau"" i els codis dels idiomes. Afegir un idioma = afegir una columna.";;;
+# Les línies que comencen amb # són comentaris. \n dins d'un text = salt de línia.;;;
+clau;ca;es;en
+;;;
+# El nom de cada idioma en el seu propi idioma (el mostra el botó d'idioma);;;
+idioma.nom;Català;Español;English
+;;;
+# Menú principal;;;
+menu.jugar;Jugar;Jugar;Play
+menu.nivells;Nivells;Niveles;Levels
+menu.configuracio;Configuració;Configuración;Settings
+menu.sortir;Sortir;Salir;Quit
+menu.tornar;Tornar;Volver;Back
+;;;
+# Configuració;;;
+config.pantalla_completa;Pantalla completa;Pantalla completa;Fullscreen
+config.musica;Música;Música;Music
+config.efectes;Efectes;Efectos;Sound effects
+config.idioma;Idioma;Idioma;Language
+config.controls;Controls;Controles;Controls
+;;;
+# Pantalla de controls;;;
+controls.esquerra;Esquerra;Izquierda;Left
+controls.dreta;Dreta;Derecha;Right
+controls.saltar;Saltar;Saltar;Jump
+controls.gravar;Gravar;Grabar;Record
+controls.pausa;Pausa;Pausa;Pause
+controls.restablir;Restablir;Restablecer;Reset
+controls.teclat;Teclat;Teclado;Keyboard
+controls.comandament;Mando;Mando;Controller
+;;;
+# Menú de pausa;;;
+pausa.titol;Pausa;Pausa;Paused
+pausa.continuar;Continuar;Continuar;Resume
+pausa.opcions;Opcions;Opciones;Options
+pausa.reiniciar;Reiniciar nivell;Reiniciar nivel;Restart level
+pausa.menu;Menú principal;Menú principal;Main menu
+;;;
+# Noms de tecles i botons. Windows dona els noms de les tecles en l'idioma de l'ordinador,;;;
+"# així que els substituïm pels nostres. Clau: ""control."" + la ruta de l'Input System.";;;
+# Les tecles que no surten aquí (les lletres, per exemple) es mostren amb el nom de l'Input System.;;;
+control.leftArrow;Fletxa esquerra;Flecha izquierda;Left Arrow
+control.rightArrow;Fletxa dreta;Flecha derecha;Right Arrow
+control.upArrow;Fletxa amunt;Flecha arriba;Up Arrow
+control.downArrow;Fletxa avall;Flecha abajo;Down Arrow
+control.space;Espai;Espacio;Space
+control.enter;Retorn;Intro;Enter
+control.numpadEnter;Retorn (num.);Intro (num.);Numpad Enter
+control.escape;Esc;Esc;Esc
+control.tab;Tab;Tab;Tab
+control.backspace;Retrocés;Retroceso;Backspace
+control.leftShift;Maj. esquerra;Mayús. izquierda;Left Shift
+control.rightShift;Maj. dreta;Mayús. derecha;Right Shift
+control.leftCtrl;Ctrl esquerra;Ctrl izquierda;Left Ctrl
+control.rightCtrl;Ctrl dreta;Ctrl derecha;Right Ctrl
+control.leftAlt;Alt;Alt;Alt
+control.rightAlt;Alt Gr;Alt Gr;Alt Gr
+control.delete;Supr;Supr;Delete
+control.insert;Insert;Insert;Insert
+control.home;Inici;Inicio;Home
+control.end;Fi;Fin;End
+control.pageUp;Re Pàg;Re Pág;Page Up
+control.pageDown;Av Pàg;Av Pág;Page Down
+control.dpad/left;Creueta esquerra;Cruceta izquierda;D-Pad Left
+control.dpad/right;Creueta dreta;Cruceta derecha;D-Pad Right
+control.dpad/up;Creueta amunt;Cruceta arriba;D-Pad Up
+control.dpad/down;Creueta avall;Cruceta abajo;D-Pad Down

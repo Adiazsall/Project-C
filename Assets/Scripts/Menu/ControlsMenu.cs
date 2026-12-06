@@ -8,16 +8,16 @@ public class ControlsMenu : MonoBehaviour
     [SerializeField] private FilaControl prefabFila;
     [SerializeField] private Transform contenidor;
 
-    // Les files que es mostren: (nom a la pantalla, acció, part del composite).
+    // Les files que es mostren: (clau de traducció del nom, acció, part del composite).
     // Moure té dues files perquè al teclat són dues tecles (esquerra i dreta).
     // L'stick del comandament no hi surt: és un eix, no es "prem", i no té sentit canviar-lo
     private static readonly (string nom, string accio, string part)[] Files =
     {
-        ("Esquerra", "Jugador/Moure", "negative"),
-        ("Dreta",    "Jugador/Moure", "positive"),
-        ("Saltar",   "Jugador/Saltar", ""),
-        ("Gravar",   "Jugador/Gravar", ""),
-        ("Pausa",    "Jugador/Pausa", ""),
+        ("controls.esquerra", "Jugador/Moure", "negative"),
+        ("controls.dreta",    "Jugador/Moure", "positive"),
+        ("controls.saltar",   "Jugador/Saltar", ""),
+        ("controls.gravar",   "Jugador/Gravar", ""),
+        ("controls.pausa",    "Jugador/Pausa", ""),
     };
 
     private FilaControl[] files;

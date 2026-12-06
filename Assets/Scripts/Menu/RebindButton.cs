@@ -7,7 +7,6 @@ using UnityEngine.InputSystem.Controls;
 
 // Un botó que mostra la tecla (o botó del comandament) d'una acció i permet canviar-la:
 // el cliques, prems la tecla nova i queda assignada. Escape cancel·la.
-// No es configura a l'Inspector: el ControlsMenu crida Configurar quan crea cada fila
 [RequireComponent(typeof(UnityEngine.UI.Button))]
 public class RebindButton : MonoBehaviour
 {
@@ -40,8 +39,7 @@ public class RebindButton : MonoBehaviour
             // groups pot tenir diversos esquemes separats per ";" (p. ex. ";Gamepad")
             if (b.groups == null || !b.groups.Contains(grup)) continue;
 
-            // Si busquem una part (esquerra/dreta), ha de ser aquesta part d'un composite.
-            // Si no, ha de ser un binding normal, no una part
+          
             if (part != "" && b.isPartOfComposite && b.name == part) return i;
             if (part == "" && !b.isPartOfComposite) return i;
         }
@@ -53,20 +51,32 @@ public class RebindButton : MonoBehaviour
     // Escriu al botó el nom de la tecla actual ("Up Arrow", "A"...)
     public void Actualitzar()
     {
-        if (index < 0) return;
-        text.text = accio.GetBindingDisplayString(index);
+        if (index < 0 || accio == null) return;
+
+        string nom = accio.GetBindingDisplayString(index, out _, out string ruta);
+
+        // Si tenim traducció pròpia per a aquesta tecla, la fem servir. Si no (les lletres, per exemple), el nom de l'Input System
+        if (ruta != null && Idioma.Buscar("control." + ruta, out string traduit))
+        {
+            nom = traduit;
+        }
+        text.text = nom;
     }
 
-    // Una corrutina perquè ha d'esperar: primer que es deixi anar la tecla que ha clicat el botó
-    // (Enter o A). Si no, l'agafaria com a tecla nova a l'instant
+    // Quan es canvia d'idioma, el nom de la tecla també
+    void OnEnable()
+    {
+        Idioma.Canviat += Actualitzar;
+        Actualitzar();
+    }
+
     private IEnumerator Canviar()
     {
         if (index < 0 || operacio != null) yield break;
 
         text.text = "...";
 
-        // Desactivem la navegació de la UI: si no, prémer una fletxa per assignar-la també
-        // mouria la selecció a un altre botó. Guardem la referència: un EventSystem desactivat ja no és "current"
+        // Desactivem la navegació de la UI: si no, prémer una fletxa per assignar-la també mouria la selecció a un altre botó.
         EventSystem eventSystem = EventSystem.current;
         eventSystem.enabled = false;
 
@@ -99,7 +109,7 @@ public class RebindButton : MonoBehaviour
 
     private void Acabar(EventSystem eventSystem)
     {
-        // Les operacions de canvi reserven memòria que s'ha d'alliberar a mà
+       
         operacio.Dispose();
         operacio = null;
 
@@ -144,6 +154,8 @@ public class RebindButton : MonoBehaviour
     // Si es tanca el menú a mig canvi, alliberem l'operació
     void OnDisable()
     {
+        Idioma.Canviat -= Actualitzar;
+
         if (operacio != null)
         {
             operacio.Cancel();

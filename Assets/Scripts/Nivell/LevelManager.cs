@@ -21,13 +21,11 @@ public class LevelManager : MonoBehaviour
     private Vector2 posicioInicialJugador;
     private CloneSpawnPlatform[] plataformes;
     private IResettable[] reiniciables;
-    private UnityEngine.InputSystem.InputAction pausa;
 
     void Awake()
     {
         motorJugador = jugador.GetComponent<CharacterMotor>();
         solidesaJugador = jugador.GetComponent<SolidWhenIdle>();
-        pausa = UnityEngine.InputSystem.InputSystem.actions.FindAction("Jugador/Pausa", true);
     }
 
     private void OnEnable()
@@ -43,8 +41,6 @@ public class LevelManager : MonoBehaviour
         jugador.GravacioIniciada -= EnIniciarGravacio;
         jugador.GravacioAcabada -= EnAcabarGravacio;
         motorJugador.Aixafat -= EnMorirJugador;
-        // Molt important amb events static: l'event sobreviu a l'escena. Si no ens desubscrivim,
-        // en el nivell següent cridaria un LevelManager que ja no existeix
         ExitDoor.JugadorHaSortit -= EnSortir;
     }
 
@@ -54,19 +50,10 @@ public class LevelManager : MonoBehaviour
 
         plataformes = FindObjectsByType<CloneSpawnPlatform>();
 
-        // Busquem tots els scripts de l'escena i ens quedem els que implementen IResettable
+        
         reiniciables = FindObjectsByType<MonoBehaviour>()
             .OfType<IResettable>()
             .ToArray();
-    }
-
-    void Update()
-    {
-        // Provisional, fins que hi hagi un menú de pausa: l'acció Pausa (Escape o Start) torna al menú
-        if (pausa.WasPressedThisFrame())
-        {
-            SceneManager.LoadScene(Progres.EscenaMenu);
-        }
     }
 
     private void EnIniciarGravacio(CloneSpawnPlatform plataforma)
@@ -98,13 +85,13 @@ public class LevelManager : MonoBehaviour
         jugador.Cancelar();
         ReiniciarNivell();
     }
-
+    //En arribar a la meta del nivell
     private void EnSortir()
     {
         if (sortint) return; // per si el trigger avisa dues vegades
         sortint = true;
 
-        // Si estava gravant, la gravació no serveix per a res: el nivell s'ha acabat
+        // Si estava gravant, la gravació es descarta
         jugador.Cancelar();
         // El jugador "entra" per la porta: desapareix i deixa de rebre controls
         jugador.gameObject.SetActive(false);
@@ -112,8 +99,6 @@ public class LevelManager : MonoBehaviour
         StartCoroutine(CarregarSeguentNivell());
     }
 
-    // Una corrutina és un mètode que es pot aturar a mig fer (yield) i continuar més tard,
-    // aquí per esperar uns segons sense bloquejar el joc
     private IEnumerator CarregarSeguentNivell()
     {
         yield return new WaitForSeconds(esperaSortida);
@@ -139,7 +124,7 @@ public class LevelManager : MonoBehaviour
         SceneManager.LoadScene(seguent);
     }
 
-    // Tot a l'estat inicial: món, clons esperant (també els que han mort) i jugador a l'inici
+    //Reincia tot a l'estat inicial: món, clons i jugador a l'inici
     private void ReiniciarNivell()
     {
         ReiniciarMon();
