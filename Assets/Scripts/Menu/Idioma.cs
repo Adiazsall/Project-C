@@ -83,15 +83,18 @@ public static class Idioma
         foreach (string liniaCrua in fitxer.text.Split('\n'))
         {
             string linia = liniaCrua.Trim();                         // treu espais i el \r de Windows
-            if (linia == "" || linia.StartsWith("#")) continue;      // línies buides i comentaris
-
             string[] parts = linia.Split(';');
+            for (int i = 0; i < parts.Length; i++) parts[i] = NetejarCella(parts[i]);
+
+            // Línies buides i comentaris. Es mira la primera cel·la (i no la línia sencera) perquè els
+            // fulls de càlcul desen les línies buides com ";;;" i posen cometes a alguns comentaris
+            if (parts[0] == "" || parts[0].StartsWith("#")) continue;
 
             if (codis == null)
             {
                 // La primera fila: "clau;ca;es;en" → ens quedem amb els codis
                 codis = new string[parts.Length - 1];
-                for (int i = 0; i < codis.Length; i++) codis[i] = parts[i + 1].Trim();
+                for (int i = 0; i < codis.Length; i++) codis[i] = parts[i + 1];
                 continue;
             }
 
@@ -100,10 +103,10 @@ public static class Idioma
             {
                 // Si a la fila hi falten columnes, queden buides (i es farà servir la primera)
                 // "\n" escrit al fitxer → salt de línia de veritat
-                fila[i] = i + 1 < parts.Length ? parts[i + 1].Trim().Replace("\\n", "\n") : "";
+                fila[i] = i + 1 < parts.Length ? parts[i + 1].Replace("\\n", "\n") : "";
             }
 
-            string clau = parts[0].Trim();
+            string clau = parts[0];
             if (textos.ContainsKey(clau)) Debug.LogWarning("Clau repetida a les traduccions: " + clau);
             textos[clau] = fila;
         }
@@ -119,6 +122,15 @@ public static class Idioma
         if (actual < 0) actual = System.Array.IndexOf(codis, "en");
         if (actual < 0) actual = 0;
         return true;
+    }
+
+    // Els fulls de càlcul (LibreOffice, Excel) posen entre cometes les cel·les que contenen cometes, i les cometes de dins les dupliquen: "Diu ""hola""" → Diu "hola"
+    private static string NetejarCella(string cella)
+    {
+        cella = cella.Trim();
+        if (cella.Length >= 2 && cella.StartsWith("\"") && cella.EndsWith("\""))
+            cella = cella.Substring(1, cella.Length - 2).Replace("\"\"", "\"");
+        return cella;
     }
 
     // La primera vegada que s'obre el joc (encara no hi ha res desat), es fa servier l'idioma de l'ordinador, si no existeix aquest idioma en el joc es fa servir la opcio per defecte (English) 

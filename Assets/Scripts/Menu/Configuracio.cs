@@ -9,6 +9,11 @@ public static class Configuracio
     const string ClauPantallaCompleta = "PantallaCompleta";
     const string ClauVolumMusica = "VolumMusica";
     const string ClauVolumEfectes = "VolumEfectes";
+    const string ClauMultipleFinestra = "MultipleFinestra";
+
+    // Mida base dels nivells. La finestra sempre és un múltiple exacte d'aquesta mida, així la Pixel Perfect Camera hi encaixa sense vores
+    const int AmpleBase = 640;
+    const int AltBase = 360;
 
     const string NomMixer = "MixerPrincipal";
     private static AudioMixer mixer;
@@ -32,6 +37,32 @@ public static class Configuracio
     {
         get => PlayerPrefs.GetFloat(ClauVolumEfectes, 0.8f);
         set { PlayerPrefs.SetFloat(ClauVolumEfectes, value); AplicarVolums(); }
+    }
+
+    // Mida de la finestra (quan no és pantalla completa), com a múltiple de 640×360: 2 → 1280×720, 3 → 1920×1080...
+        public static int MultipleFinestra
+    {
+        get => Mathf.Clamp(PlayerPrefs.GetInt(ClauMultipleFinestra, MultipleMaxim()), 1, MultipleMaxim());
+        set { PlayerPrefs.SetInt(ClauMultipleFinestra, value); AplicarPantalla(); }
+    }
+
+    public static string TextMidaFinestra => (AmpleBase * MultipleFinestra) + " × " + (AltBase * MultipleFinestra);
+
+    // Passa a la mida següent; després de la més gran torna a la més petita
+    public static void SeguentMidaFinestra()
+    {
+        int minim = Mathf.Min(2, MultipleMaxim()); // 640×360 és massa petit, només s'ofereix si el monitor no admet res més
+        int seguent = MultipleFinestra + 1;
+        MultipleFinestra = seguent > MultipleMaxim() ? minim : seguent;
+    }
+
+    private static int MultipleMaxim()
+    {
+        DisplayInfo monitor = Screen.mainWindowDisplayInfo;
+        int maxim = 1;
+        while (AmpleBase * (maxim + 1) < monitor.width && AltBase * (maxim + 1) < monitor.height)
+            maxim++;
+        return maxim;
     }
 
     // Desa. Es crida en sortir de la pantalla d'opcions
@@ -81,8 +112,17 @@ public static class Configuracio
 
     private static void AplicarPantalla()
     {
-        // FullScreenWindow: pantalla completa "sense vores".
-        Screen.fullScreenMode = PantallaCompleta ? FullScreenMode.FullScreenWindow : FullScreenMode.Windowed;
+        if (PantallaCompleta)
+        {
+            // FullScreenWindow: pantalla completa "sense vores", a la resolució nativa del monitor. Si no és un múltiple exacte, les parets gruixudes dels nivells omplen el que sobra
+            DisplayInfo monitor = Screen.mainWindowDisplayInfo;
+            Screen.SetResolution(monitor.width, monitor.height, FullScreenMode.FullScreenWindow);
+        }
+        else
+        {
+            int m = MultipleFinestra;
+            Screen.SetResolution(AmpleBase * m, AltBase * m, FullScreenMode.Windowed);
+        }
     }
 
     private static void AplicarVolums()

@@ -17,6 +17,17 @@ public class RebindButton : MonoBehaviour
     private string dispositiu; // "<Keyboard>" o "<Gamepad>": només s'accepten tecles d'aquest dispositiu
     private InputActionRebindingExtensions.RebindingOperation operacio;
 
+    private static bool canviant;
+    private static int frameAcabat = -1;
+    public static bool Ocupat => canviant || Time.frameCount == frameAcabat;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void Reiniciar()
+    {
+        canviant = false;
+        frameAcabat = -1;
+    }
+
     // nomAccio: "Jugador/Saltar". part: "negative"/"positive" per a les dues meitats de Moure, o "" si no en té.
     // grup: l'esquema de control de l'asset ("Keyboard&Mouse" o "Gamepad")
     public void Configurar(string nomAccio, string part, string grup)
@@ -75,6 +86,7 @@ public class RebindButton : MonoBehaviour
         if (index < 0 || operacio != null) yield break;
 
         text.text = "...";
+        canviant = true;
 
         // Desactivem la navegació de la UI: si no, prémer una fletxa per assignar-la també mouria la selecció a un altre botó.
         EventSystem eventSystem = EventSystem.current;
@@ -112,6 +124,8 @@ public class RebindButton : MonoBehaviour
        
         operacio.Dispose();
         operacio = null;
+        canviant = false;
+        frameAcabat = Time.frameCount;
 
         accio.Enable();
         Actualitzar();

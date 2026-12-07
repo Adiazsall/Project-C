@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 // Menú principal. Els botons criden aquests mètodes públics (es connecten a l'On Click() de cada Button).
@@ -15,6 +16,28 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private GameObject primerBotoPrincipal;
     [SerializeField] private GameObject primerBotoNivells;
     [SerializeField] private GameObject primerBotoConfiguracio;
+
+    private InputAction cancelar;
+
+    void Awake()
+    {
+        cancelar = InputSystem.actions.FindAction("UI/Cancel", true); // Escape o B
+    }
+
+    // Escape/B fa el mateix que el botó "Tornar" del panell obert
+    void Update()
+    {
+        if (!cancelar.WasPressedThisFrame() || RebindButton.Ocupat) return;
+
+        if (Obert(panellControls)) ObrirConfiguracio();
+        else if (Obert(panellConfiguracio) || Obert(panellNivells)) MostrarPrincipal();
+        // Al panell principal no fa res (sortir del joc per accident seria molest)
+    }
+
+    private static bool Obert(GameObject panell)
+    {
+        return panell != null && panell.activeSelf;
+    }
 
     void Start()
     {

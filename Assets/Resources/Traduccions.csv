@@ -15,6 +15,7 @@ menu.tornar;Tornar;Volver;Back
 ;;;
 # Configuració;;;
 config.pantalla_completa;Pantalla completa;Pantalla completa;Fullscreen
+config.mida_finestra;Mida de la finestra;Tamaño de ventana;Window size
 config.musica;Música;Música;Music
 config.efectes;Efectes;Efectos;Sound effects
 config.idioma;Idioma;Idioma;Language
